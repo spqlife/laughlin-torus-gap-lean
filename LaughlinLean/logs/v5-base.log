@@ -1,0 +1,214 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Gap\Schur.lean
+Checking Gap\Coins.lean
+Checking Gap\Ordering.lean
+Checking Gap\Occupation.lean
+'Gap.coin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.valid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Aux0.lean
+Checking Gap\Aux1.lean
+'Gap.Modes.normal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Modes.triangle_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Aux2.lean
+'Gap.Ladder.created_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ladder.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ladder.number_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Aux3.lean
+'Gap.Aux0_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Four.lean
+'Gap.Aux1_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Fock.lean
+'Gap.Aux2_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Polarization.lean
+'Gap.Aux3_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Coeff.lean
+'Gap.Four_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.basis_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.lower_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Orbitals.lean
+'Gap.parseval_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.e9' depends on axioms: [propext]
+Checking Gap\Assemble.lean
+Checking Gap\Three.lean
+'Gap.Fock.mixed_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.fock_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.fock_occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Contact.lean
+Checking Gap\Quick.lean
+Checking Gap\Expansion.lean
+'Gap.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Closure.lean
+Checking Gap\Mixture.lean
+'Gap.Fock.pair_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.contact_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\QuickSound.lean
+'Gap.poly_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gen_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.bin_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.phi_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Hamiltonian.lean
+'Gap.quickBlock_eq' depends on axioms: [propext, Quot.sound]
+'Gap.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.eigenvalue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Blocks\D0.lean
+'Gap.mix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.cost_of_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Comparison.lean
+'Gap.Fock.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.square_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.error_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Blocks\D1.lean
+'Gap.match0' depends on axioms: [propext]
+Checking Gap\Blocks\D2.lean
+'Gap.match1' depends on axioms: [propext]
+Checking Gap\Blocks\D3.lean
+'Gap.match2' depends on axioms: [propext]
+Checking Gap\Blocks\D4.lean
+'Gap.match3' depends on axioms: [propext]
+Checking Gap\Blocks\D5.lean
+'Gap.match5' depends on axioms: [propext]
+Checking Gap\Blocks\D6.lean
+'Gap.match4' depends on axioms: [propext]
+Checking Gap\Blocks\D7.lean
+'Gap.match7' depends on axioms: [propext]
+Checking Gap\Blocks\D8.lean
+'Gap.match6' depends on axioms: [propext]
+Checking Gap\Blocks\D9.lean
+'Gap.match9' depends on axioms: [propext]
+Checking Gap\Blocks\D10.lean
+'Gap.match8' depends on axioms: [propext]
+Checking Gap\Blocks\D11.lean
+'Gap.match11' depends on axioms: [propext]
+Checking Gap\Gram.lean
+Checking Gap\Sharp.lean
+'Gap.match10' depends on axioms: [propext]
+'Gap.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.sharp_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.sharp_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Blocks\D12.lean
+'Gap.gram_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.pairing_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Bridge.lean
+'Gap.block_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Normalization.lean
+'Gap.contract_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.match12' depends on axioms: [propext]
+Checking Gap\Blocks\D13.lean
+'Gap.match13' depends on axioms: [propext]
+Checking Gap\Blocks\D14.lean
+'Gap.match14' depends on axioms: [propext]
+Checking Gap\Blocks\D15.lean
+'Gap.match15' depends on axioms: [propext]
+Checking Gap\Kernel.lean
+'Gap.kernelAssembly' depends on axioms: [propext, Quot.sound]
+'Gap.kernel_entries' depends on axioms: [propext, Quot.sound]
+Checking Gap\Certified.lean
+'Gap.four_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gram_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Moment.lean
+'Gap.channel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.trace_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.moment_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Disk.lean
+'Gap.disk_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.radial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Refined.lean
+'Gap.disk_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.refined_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.refined_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Local.lean
+'Gap.gaussian_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.disk_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Field.lean
+'Gap.FieldData.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.FieldData.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.FieldData.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Frame.lean
+'Gap.Fock.Frame.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Spectrum.lean
+'Gap.Fock.hamiltonian_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.hamiltonian_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.Frame.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.Frame.eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap\Sector.lean
+'Gap.Fock.preserves_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap.lean
+'Gap.valid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Aux0_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Aux1_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Aux2_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Aux3_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Four_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.data_check' depends on axioms: [propext]
+'Gap.three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.eigenvalue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.error_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.coin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.kernelAssembly' depends on axioms: [propext, Quot.sound]
+'Gap.kernel_entries' depends on axioms: [propext, Quot.sound]
+'Gap.gram_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.pairing_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.four_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.summable_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.summable_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.sharp_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.sharp_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gram_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.elementary_coordinates' depends on axioms: [propext, Quot.sound]
+'Gap.gen_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.bin_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.poly_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.phi_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.contract_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.channel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.trace_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.trace_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.moment_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.radial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.disk_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.disk_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.disk_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.refined_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.refined_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Modes.normal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Modes.triangle_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ladder.created_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ladder.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Ladder.number_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.parseval_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.integral_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gaussian_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.disk_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.mix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.cost_of_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.FieldData.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.FieldData.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.FieldData.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.basis_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.lower_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.mixed_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.fock_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.fock_occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.pair_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.contact_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.square_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.Frame.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.hamiltonian_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.hamiltonian_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.Frame.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.Frame.eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.preserves_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Fock.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

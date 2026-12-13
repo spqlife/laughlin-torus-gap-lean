@@ -1,0 +1,37 @@
+import Extension.Polarized
+
+#print axioms Gap.Fock.Wave.perm
+#print axioms Gap.Fock.Wave.amp_tensor
+#print axioms Gap.Fock.Wave.onto_amp
+#print axioms Gap.Fock.Wave.injective_amp
+#print axioms Gap.Fock.Wave.slices_tensor
+#print axioms Gap.Fock.Wave.isometry
+#print axioms Gap.Fock.Wave.contact_form
+#print axioms Gap.Torus.Period.Landau.reconstruct
+#print axioms Gap.Torus.Period.Landau.zero_iff_pair
+#print axioms Gap.Torus.Period.Theta.unique_coeff
+#print axioms Gap.Torus.Period.Theta.full_expansion
+#print axioms Gap.Torus.Period.Theta.orthonormal_cell
+#print axioms Gap.Torus.Period.Theta.half_zero_iff
+#print axioms Gap.Laughlin.R_zero
+#print axioms Gap.Laughlin.R_law
+#print axioms Gap.Laughlin.C_law
+#print axioms Gap.Laughlin.prescribed_sum
+#print axioms Gap.Torus.Period.Theta.magnetic_lift
+#print axioms Gap.Torus.Period.Theta.kernel_iff_collision
+#print axioms Gap.Torus.Period.Theta.realize
+#print axioms Gap.Torus.Period.Theta.two_states
+#print axioms Gap.Torus.Period.Theta.norm_identity
+#print axioms Gap.Torus.Period.Theta.pair_identity
+#print axioms Gap.Torus.Period.Theta.positive_spectrum
+#print axioms Gap.Torus.Period.Theta.half_kernel_lower
+#print axioms Gap.Torus.Period.Theta.half_ground_gap
+#print axioms Gap.Torus.Period.Theta.unitary_iff
+#print axioms Gap.Torus.Period.Theta.restrict_cell
+#print axioms Gap.Torus.Period.Theta.strict_equivalence
+#print axioms Gap.Torus.Period.Theta.physical_factor
+#print axioms Gap.Torus.Period.Theta.norm_polar
+#print axioms Gap.Torus.Period.Theta.contact_matrix
+#print axioms Gap.Torus.Period.Theta.operator_iff
+#print axioms Gap.Torus.Period.Theta.operator_unique
+#print axioms Gap.Torus.Period.Theta.wave_zero_iff

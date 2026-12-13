@@ -1,0 +1,43 @@
+def Gap.Torus.Period.Theta.halfFilling : (N : ℕ) →
+  16 ≤ N → ↥(sector (Fin (2 * N)) (N - 2 + 2) (N - 2 + 2)) →ₗ[ℂ] ↥(sector (Fin (2 * N)) (N - 2 + 2) (N - 2 + 2)) :=
+fun N hN => Theta.contact ⋯ ⋯ (N - 2)
+def Gap.Torus.Period.Theta.contact : {M : ℕ} →
+  32 ≤ M → Even M → (m : ℕ) → ↥(sector (Fin M) (m + 2) (m + 2)) →ₗ[ℂ] ↥(sector (Fin M) (m + 2) (m + 2)) :=
+fun {M} h he m => fixedHamiltonian (square M h).rho (Theta.model h he).U.base m m
+def Gap.Fock.fixedHamiltonian.{u_1, u_2} : {β : Type u_1} →
+  [inst : Fintype β] →
+    [inst_1 : DecidableEq β] →
+      {Z : Type u_2} →
+        [inst_2 : MetricSpace Z] →
+          [inst_3 : CompactSpace Z] →
+            [inst_4 : MeasurableSpace Z] →
+              [inst_5 : OpensMeasurableSpace Z] →
+                (ρ : MeasureTheory.Measure Z) →
+                  [inst_6 : MeasureTheory.IsFiniteMeasure ρ] →
+                    C(Z, β → ℂ) → (n k : ℕ) → ↥(sector β (n + 2) (k + 2)) →ₗ[ℂ] ↥(sector β (n + 2) (k + 2)) :=
+fun {β} [Fintype β] [DecidableEq β] {Z} [MetricSpace Z] [CompactSpace Z] [MeasurableSpace Z] [OpensMeasurableSpace Z] ρ
+    [MeasureTheory.IsFiniteMeasure ρ] u n k =>
+  (hamiltonian ρ u n).restrict ⋯
+def Gap.Torus.Period.Theta.model : {M : ℕ} → (h : 32 ≤ M) → Even M → (square M h).Landau (Fin M) :=
+fun {M} h he => { B := Theta.boundary h, f := Theta.f h, entire := ⋯, magnetic := ⋯, expansion := ⋯ }
+def Gap.Torus.Period.Theta.f : {M : ℕ} → 32 ≤ M → ℂ → Fin M → ℂ :=
+fun {M} h z i => Theta.c M * Complex.exp (Theta.arg h z ↑↑i) * jacobiTheta₂ (Theta.center h z i) (Theta.tau M)
+def Gap.Torus.Period.Theta.arg : {M : ℕ} → 32 ≤ M → ℂ → ℤ → ℂ :=
+fun {M} h z t => z ^ 2 / 2 + 2 * Complex.I * z * (Theta.r h * ↑t) - (Theta.r h * ↑t) ^ 2
+def Gap.Torus.Period.Theta.center : {M : ℕ} → 32 ≤ M → ℂ → Fin M → ℂ :=
+fun {M} h z i => Theta.p h / ↑Real.pi * (z + Complex.I * (Theta.r h * ↑↑i))
+def Gap.Torus.Period.Theta.c : ℕ → ℂ :=
+fun M => ↑√√(Theta.a M)
+def Gap.Torus.Period.rho : (P : Period) → MeasureTheory.Measure P.Cell :=
+fun P => ENNReal.ofReal Real.pi⁻¹ • P.area
+def Gap.Fock.vertex.{u_1} : {β : Type u_1} →
+  [inst : Fintype β] → [inst_1 : DecidableEq β] → (n : ℕ) → (β → ℂ) → Space β (n + 2) →ₗ[ℂ] Space β (n + 2) :=
+fun {β} [Fintype β] [DecidableEq β] n z => pairRaise n z ∘ₗ pair n z
+Gap.Torus.Period.Theta.half_filling_gap (N : ℕ) (hN : 16 ≤ N) {z : ℂ} (hz : z ∈ spectrum ℂ (Theta.halfFilling N hN)) :
+  z.im = 0 ∧ (z = 0 ∨ 381 / 2000 ≤ z.re)
+Gap.Torus.Period.Theta.spectrum_gap {M : ℕ} (h : 32 ≤ M) (he : Even M) (m : ℕ) (hm : 3 ≤ m) {z : ℂ}
+  (hz : z ∈ spectrum ℂ (Theta.contact h he m)) : z.im = 0 ∧ (z = 0 ∨ 381 / 2000 ≤ z.re)
+Gap.Torus.Period.Landau.fixed_landau_gap.{u_1} {P : Period} {β : Type u_1} [Fintype β] [DecidableEq β] {n : ℕ}
+  (L : P.Landau β) {k : ℕ} (y : ↥(sector β (n + 5) (k + 2))) (hy : y ≠ 0) (lam : ℝ) (hl : 0 < lam)
+  (eig : (fixedHamiltonian P.rho L.U.base (n + 3) k) y = ↑lam • y) : 381 / 2000 ≤ lam
+'Gap.Torus.Period.Theta.half_filling_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

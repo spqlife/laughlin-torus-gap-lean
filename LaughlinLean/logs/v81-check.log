@@ -1,0 +1,6 @@
+Extension/Factors 0
+Extension/Center 0
+Extension/RelativeCenter 0
+V81 0
+Reversed sign rejected: 52:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+Wrong total rejected: 57:38: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression

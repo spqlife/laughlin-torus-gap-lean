@@ -1,0 +1,115 @@
+def Gap.Torus.Period.IsLLL : {P : Period} → P.Boundary → (ℂ → ℂ) → Prop :=
+fun {P} B g =>
+  Differentiable ℂ g ∧ ∀ (k : Period.Lattice) (w : ℂ), sectionAt g (w + P.vec k) = B.chi k w * sectionAt g w
+def Gap.Fock.Wave.amp.{u_1, u_2} : {β : Type u_1} →
+  {Z : Type u_2} → [inst : Fintype β] → [inst_1 : DecidableEq β] → (Z → β → ℂ) → (m : ℕ) → List Z → Space β m →ₗ[ℂ] ℂ :=
+fun {β} {Z} [Fintype β] [DecidableEq β] u x x_1 =>
+  Nat.brecOn (motive := fun x => List Z → Space β x →ₗ[ℂ] ℂ) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : ℕ) → List Z → Nat.below (motive := fun x => List Z → Space β x →ₗ[ℂ] ℂ) x → Space β x →ₗ[ℂ] ℂ) x,
+          x_2 with
+        | 0, [] => fun x => PiLp.projₗ 2 (fun x => ℂ) (Wave.vacuum β)
+        | 0, head :: tail => fun x => 0
+        | n.succ, [] => fun x => 0
+        | m.succ, z :: l => fun x => x.1 l ∘ₗ annihilate m (u z))
+        f)
+    x_1
+def Gap.Fock.Wave.mass.{u_2} : {Z : Type u_2} →
+  [inst : MeasurableSpace Z] → MeasureTheory.Measure Z → ℕ → (List Z → ℂ) → ℝ :=
+fun {Z} [MeasurableSpace Z] ρ x x_1 =>
+  Nat.brecOn (motive := fun x => (List Z → ℂ) → ℝ) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → (List Z → ℂ) → Nat.below (motive := fun x => (List Z → ℂ) → ℝ) x → ℝ) x, x_2 with
+        | 0, F => fun x => ‖F []‖ ^ 2
+        | m.succ, F => fun x => ∫ (z : Z), x.1 fun l => F (z :: l) ∂ρ)
+        f)
+    x_1
+def Gap.Fock.Wave.psi.{u_1, u_2} : {β : Type u_1} →
+  {Z : Type u_2} →
+    [inst : Fintype β] →
+      [inst_1 : DecidableEq β] → {n : ℕ} → [inst_2 : MetricSpace Z] → C(Z, β → ℂ) → Space β n → List Z → ℂ :=
+fun {β} {Z} [Fintype β] [DecidableEq β] {n} [MetricSpace Z] U x l => (root n.factorial)⁻¹ * (Wave.amp (⇑U) n l) x
+def Gap.Fock.Wave.Tensor.{u_1, u_2} : {β : Type u_1} →
+  {Z : Type u_2} → [inst : Fintype β] → (Z → β → ℂ) → ℕ → (List Z → ℂ) → Prop :=
+fun {β} {Z} [Fintype β] u x x_1 =>
+  Nat.brecOn (motive := fun x => (List Z → ℂ) → Prop) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → (List Z → ℂ) → Nat.below (motive := fun x => (List Z → ℂ) → Prop) x → Prop) x,
+          x_2 with
+        | 0, F => fun x => ∀ (z : Z) (l : List Z), F (z :: l) = 0
+        | m.succ, F => fun x =>
+          F [] = 0 ∧ ∃ G, (∀ (i : β), x.1 (G i)) ∧ ∀ (z : Z) (l : List Z), F (z :: l) = ∑ i, u z i * G i l)
+        f)
+    x_1
+def Gap.Torus.Period.Theta.state : {M : ℕ} → 32 ≤ M → ℕ → (ℂ → ℂ) → List ℂ → ℂ :=
+fun {M} h N D l => if l.length = N then Theta.weight h l * D l.sum * Laughlin.J l else 0
+def Gap.Laughlin.R : ℂ → ℂ :=
+fun z => Laughlin.T (Laughlin.c + z) * Laughlin.T (Laughlin.c - z)
+def Gap.Laughlin.C : ℂ → ℂ :=
+fun z => jacobiTheta₂ (2 * z) (2 * Complex.I)
+@[reducible] def Gap.Torus.Period.Theta.restricted : {M : ℕ} →
+  32 ≤ M → Even M → (n : ℕ) → ↥(sector (Fin M) (n + 2) (n + 2)) →ₗ[ℂ] ↥(sector (Fin M) (n + 2) (n + 2)) :=
+fun {M} h he n => fixedHamiltonian (square M h).rho (Theta.model h he).U.base n n
+Gap.Torus.Period.Theta.full_expansion {M : ℕ} (h : 32 ≤ M) (he : Even M) {g : ℂ → ℂ} (hg : IsLLL (Theta.boundary h) g) :
+  ∃! v, ∀ (z : ℂ), ∑ i, sectionAt (Theta.f h) z i * v i = sectionAt g z
+Gap.Torus.Period.Theta.orthonormal_cell {M : ℕ} (h : 32 ≤ M) (he : Even M) (i j : Fin M) :
+  ∫ (w : (square M h).Cell),
+      (starRingEnd ℂ) (sectionAt (Theta.f h) ((square M h).posC w) i) *
+        sectionAt (Theta.f h) ((square M h).posC w) j ∂(square M h).rho =
+    if i = j then 1 else 0
+Gap.Torus.Period.Theta.norm_identity {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x : ↥(sector (Fin M) n n)) :
+  Wave.mass (square M h).rho n (Wave.psi (Theta.model h he).U.base ↑x) = ‖↑x‖ ^ 2
+Gap.Torus.Period.Theta.pair_identity {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x : ↥(sector (Fin M) (n + 2) (n + 2))) :
+  (inner x ((Theta.restricted h he n) x)).re =
+    (↑n + 2) * (↑n + 1) *
+      ∫ (z : (square M h).Cell),
+        Wave.mass (square M h).rho n fun l => Wave.psi (Theta.model h he).U.base (↑x) (z :: z :: l) ∂(square M h).rho
+Gap.Torus.Period.Theta.kernel_iff_collision {M n : ℕ} (h : 32 ≤ M) (he : Even M)
+  (x : ↥(sector (Fin M) (n + 2) (n + 2))) :
+  (Theta.restricted h he n) x = 0 ↔ ∀ (z : ℂ) (l : List ℂ), (Wave.amp (Theta.orbit h) (n + 2) (z :: z :: l)) ↑x = 0
+Gap.Torus.Period.Theta.half_ground_gap (N : ℕ) (hn : 16 ≤ N) :
+  0 ∈ spectrum ℂ (Theta.halfFilling N hn) ∧
+    2 ≤ Module.finrank ℂ ↥(LinearMap.ker (Theta.halfFilling N hn)) ∧
+      (∃ z ∈ spectrum ℂ (Theta.halfFilling N hn), 381 / 2000 ≤ z.re) ∧
+        ∀ z ∈ spectrum ℂ (Theta.halfFilling N hn), z.im = 0 ∧ (z = 0 ∨ 381 / 2000 ≤ z.re)
+def Gap.Torus.Period.Theta.Many : {M : ℕ} → 32 ≤ M → ℕ → (List ℂ → ℂ) → Prop :=
+fun {M} h n F =>
+  (∀ (l : List ℂ), l.length ≠ n → F l = 0) ∧
+    Wave.Symmetric F ∧ ∀ (l : List ℂ), ∃ g, IsLLL (Theta.boundary h) g ∧ ∀ (z : ℂ), F (z :: l) = sectionAt g z
+def Gap.Torus.Period.Theta.toWave : {M : ℕ} → 32 ≤ M → (n : ℕ) → ↥(sector (Fin M) n n) →ₗ[ℂ] List ℂ → ℂ :=
+fun {M} h n =>
+  { toFun := fun x l => (root n.factorial)⁻¹ * (Wave.amp (sectionAt (Theta.f h)) n l) ↑x, map_add' := ⋯,
+    map_smul' := ⋯ }
+def Gap.Torus.Period.Theta.unorderedForm : {M : ℕ} → 32 ≤ M → ℕ → (List ℂ → ℂ) → ℝ :=
+fun {M} h n F =>
+  (↑n + 2) * (↑n + 1) / 2 *
+    ∫ (z : (square M h).Cell),
+      Theta.normForm h n fun l => F ((square M h).posC z :: (square M h).posC z :: l) ∂(square M h).rho
+Gap.Torus.Period.Theta.strict_equivalence {M : ℕ} (h : 32 ≤ M) (he : Even M) (n : ℕ) :
+  (∀ (F : List ℂ → ℂ), Theta.Many h (n + 2) F ↔ ∃! x, (Theta.toWave h (n + 2)) x = F) ∧
+    (∀ (x : ↥(sector (Fin M) (n + 2) (n + 2))), Theta.normForm h (n + 2) ((Theta.toWave h (n + 2)) x) = ‖x‖ ^ 2) ∧
+      ∀ (x : ↥(sector (Fin M) (n + 2) (n + 2))),
+        (inner x ((Theta.restricted h he n) x)).re = 2 * Theta.unorderedForm h n ((Theta.toWave h (n + 2)) x)
+Gap.Torus.Period.Theta.physical_factor {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x : ↥(sector (Fin M) (n + 2) (n + 2)))
+  (g b : ℝ) (hg : 0 < g) (hb : 0 < b) :
+  4 * Real.pi * b ^ 2 / g * (g / (2 * Real.pi * b ^ 2) * Theta.unorderedForm h n ((Theta.toWave h (n + 2)) x)) =
+    (inner x ((Theta.restricted h he n) x)).re
+Gap.Torus.Period.Theta.norm_polar {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x y : ↥(sector (Fin M) n n)) :
+  Theta.polarForm (Theta.normForm h n) ((Theta.toWave h n) x) ((Theta.toWave h n) y) = inner x y
+Gap.Torus.Period.Theta.contact_matrix {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x y : ↥(sector (Fin M) (n + 2) (n + 2))) :
+  inner x ((Theta.restricted h he n) y) =
+    2 * Theta.polarForm (Theta.unorderedForm h n) ((Theta.toWave h (n + 2)) x) ((Theta.toWave h (n + 2)) y)
+Gap.Torus.Period.Theta.operator_iff {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x : ↥(sector (Fin M) (n + 2) (n + 2)))
+  (G : List ℂ → ℂ) :
+  Theta.Represents h n ((Theta.toWave h (n + 2)) x) G ↔ G = (Theta.toWave h (n + 2)) (2⁻¹ • (Theta.restricted h he n) x)
+Gap.Torus.Period.Theta.operator_unique {M n : ℕ} (h : 32 ≤ M) (he : Even M) {F : List ℂ → ℂ}
+  (hf : Theta.Many h (n + 2) F) : ∃! G, Theta.Represents h n F G
+Gap.Torus.Period.Theta.wave_zero_iff {M n : ℕ} (h : 32 ≤ M) (he : Even M) (x : ↥(sector (Fin M) (n + 2) (n + 2))) :
+  (Theta.restricted h he n) x = 0 ↔ ∀ (z : ℂ) (l : List ℂ), (Theta.toWave h (n + 2)) x (z :: z :: l) = 0
+def Gap.Torus.Period.Theta.Represents : {M : ℕ} → 32 ≤ M → ℕ → (List ℂ → ℂ) → (List ℂ → ℂ) → Prop :=
+fun {M} h n F G =>
+  Theta.Many h (n + 2) G ∧
+    ∀ (P : List ℂ → ℂ),
+      Theta.Many h (n + 2) P →
+        Theta.polarForm (Theta.normForm h (n + 2)) P G = Theta.polarForm (Theta.unorderedForm h n) P F

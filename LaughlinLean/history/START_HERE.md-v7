@@ -1,0 +1,35 @@
+# Laughlin 方形环面 · 第七次交接
+
+**先看 `Gap/HalfFilling.lean` 的 `Gap.Torus.Period.Theta.half_filling_gap`。** N≥16、M=2N，取包内定义的显式 theta 接触哈密顿量，固定 N 粒子扇区的每个复谱值 z 都满足
+
+```text
+z.im = 0 ∧ (z = 0 ∨ 381/2000 ≤ z.re)
+```
+
+该结论不再要求传入 Landau、Frame、Channels、Tensors 或 Remaining。旧入口仍保留。此结果排除了 (0, 0.1905) 内的谱点，单凭它不能断言零能态存在、零空间恰好二维，或与其他规范下的物理谱隙数值相同。
+
+## 在同一台电脑继续
+
+保留 `work/` 和 `outputs/`。从原工作区根目录运行第一条 PowerShell 命令，仅核对本机缓存。改好源码后运行第二条，增量编译受影响文件。
+
+```powershell
+& .\work\resume.ps1
+& .\work\resume.ps1 -Apply
+```
+
+当前源码在 `work/LaughlinLean/`，对象在 `work/obj/`。139 个主图文件含总入口。脚本不处理独立的 `verification/Inspect.lean`，它的命令见 README。换账号后无需重新解压。仅换设备时才需要准备工具链和依赖。
+
+## 已经完成
+
+1. `LandauChannels.lean` 构造辅助向量和生成元，证明 v6 的全部三项 `Remaining`。可从 `auxiliary_identity` 倒查 `AuxiliaryRow`、`ThreeBlock`、`FourBlock`、`NormalOrder`，特别注意交叉湮灭指标和星号行列的因子 2。
+2. `ThetaOrbitals.lean` 至 `ThetaModel.lean` 构造偶磁通 M≥32、两个轴向乘子为 1 的具体轨道。严格证明整性、全平面两点核展开和磁平移律。此处调用 mathlib 的复高斯 Poisson 求和。
+3. `HalfFilling.lean` 将通道估计接到实际有限维谱。审阅 `logs/v7-inspect.log` 可直接看到 Lean 展开的定义、扇区、定理类型和公理报告。复谱入口也适用于偶 M≥32 和粒子数 m+2≥5 的其他配比。
+
+## 下一阶段
+
+- 首先验证轨道在胞上按 d²z/π 的正交归一性，再对明确给出的全纯磁边界函数空间证明完备性。可从 `Theta.residue_series` 的实高斯形式出发，用水平方向 Fourier 正交和竖直方向铺砌。
+- 显式构造占据数扇区与对称 N 体空间之间的酉映射，逐项计算接触作用和单位换算。这里 H 用一对湮灭与其伴随，比较按无序粒子对定义的算子时要核对因子。
+- 如果目标是从基态出发的能隙，还应单独构造非零零能态并研究核维数。奇数磁通需要处理乘子符号。当前具体构造没有覆盖奇数磁通。
+
+完整证明路径、核验命令和反例测试见 README。旧说明、旧报告和旧清单保留在 `history/`。
+

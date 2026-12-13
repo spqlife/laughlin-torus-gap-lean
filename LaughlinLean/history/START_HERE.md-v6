@@ -1,0 +1,27 @@
+# 环面 Laughlin 谱隙 · 第六次交接
+
+**当前结论有条件。** `Gap.Torus.Period.Landau.gap` 给出无量纲下界 381/2000。新入口从整函数、磁平移律和两点核展开构造 Frame，证明单收缩、双收缩和交换子误差所需的分析估计。真实 LLL 轨道、辅助及生成元向量的构造，以及下列三项条件仍待完成。
+
+## 换账号后原地继续
+
+如果仍在这台电脑、同一工作区，保留整个 `work/`。先在本次工作区根目录用 PowerShell 执行以下命令。第一条只核对缓存和依赖，第二条在完成编辑后使用。
+
+```powershell
+& .\work\resume.ps1
+& .\work\resume.ps1 -Apply
+```
+
+源码在 `work/LaughlinLean/`，当前对象在 `work/obj/`。不要把 ZIP 解压覆盖工作树。脚本按源码、对象和直接依赖的哈希检查，复用未变模块。只有本机工作区保留了工具链和缓存。更换设备时看 README 的独立复验说明。
+
+## 继续位置
+
+1. 先读 `Gap/Landau.lean` 的输入与 `Gap/LandauGap.lean` 的 `Remaining`。原 `Gap/Torus.lean` 是仍可使用的 v5 接口。主图增加 33 个模块，旧 70 个主模块未改。
+2. **generators** 要求 d=0,…,15 的对角 Taylor 系数与四体生成元线性组合逐点一致。检查 `DiagonalGram.lean` 的权重。建议先证明四体相对多项式展开，在最后两点重合时取零通道。
+3. **four** 要求正总阶 1,…,30 的四体质量公式。可参考 `ThreeMix.lean` 与 `TripleBudget.lean`，分离相对坐标与质心后做角平均。零阶已从 generators 推出。
+4. **aux** 需要证明辅助 Gram 的加权恒等式，包括正规排序、低阶混合矩阵元和实际误差 `jetError`。已证的 `tripleBound` 只给范数上界，无法代替非对角矩阵元恒等式。
+5. 独立推进真实截面时，先按 `verification/theta_probe.py` 的规范核对奇数磁通。M=32 单测会漏掉一个格点符号。数值诊断不证明存在性。
+
+## 已核验与边界
+
+主入口 181 项公理报告，两个可选检查。见 `MainCheck.log`、`ExtraCheck.log`、`logs/v6-tests.log`。实际核验分阶段进行，最后沿用已编译对象，仅编译新增或改动文件。完整环面命题、小磁通、物理单位归一化和酉等价仍未证明。原稿 `paper/Laughlin-Torus-v2.md` 使用较早的 0.145。本版沿用 0.1905 条件性常数。
+

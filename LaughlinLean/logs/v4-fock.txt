@@ -1,0 +1,6 @@
+Gaussian integer checks passed for particle numbers 0..6
+28 states, 84 occupation bounds, 28 signed normal-order identities
+252 ordered mode pairs: exact CCR, commutation and complex contact-square formula
+rejections with conjugated kernel: 118
+rejections with single coefficient changed from 4 to 2: 144
+rejections with double coefficient changed from 2 to 1: 180

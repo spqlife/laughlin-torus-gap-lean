@@ -1,0 +1,4 @@
+drop ordered factor original accepted, mutation rejected: 25:81: error: unsolved goals
+wrong half-period original accepted, mutation rejected: 56:6: error: unsolved goals
+reverse vertical exponent original accepted, mutation rejected: 68:2: error: unsolved goals
+duplicate center original accepted, mutation rejected: 131:60: error: application type mismatch

@@ -1,0 +1,4 @@
+H (11781, 11781) D (4096, 11781) nonzeros 1543685 1098752
+entry discrepancy 3.552713678800501e-15
+regularizer 1e-10 dpotrf info 0 minimum Cholesky diagonal 2.6084241906916742e-05
+PASS (floating point only).

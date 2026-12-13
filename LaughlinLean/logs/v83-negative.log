@@ -1,0 +1,5 @@
+sign Covariant 78 original OK, mutation rejected: unsolved goals
+energy Covariant 98 original OK, mutation rejected: ring failed, ring expressions not equal
+pair_count Tile 93 original OK, mutation rejected: unsolved goals
+scale Uniform 44 original OK, mutation rejected: type mismatch
+All four negative tests passed.

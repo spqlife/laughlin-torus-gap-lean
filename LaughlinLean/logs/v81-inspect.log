@@ -1,0 +1,31 @@
+structure Gap.Laughlin.QuotientLaw (n : ℕ) (G : List ℂ → ℂ) : Prop
+number of parameters: 2
+fields:
+  Gap.Laughlin.QuotientLaw.perm : ∀ {l k : List ℂ}, l.length = n + 1 → l.Perm k → G l = G k
+  Gap.Laughlin.QuotientLaw.axis : ∀ (l : List ℂ), l.length = n → Differentiable ℂ fun z => G (z :: l)
+  Gap.Laughlin.QuotientLaw.line : ∀ (l : List ℂ),
+      l.length + 1 = n → ∀ (a b : ℂ), Differentiable ℂ fun t => G ((a + t) :: (b - t) :: l)
+  Gap.Laughlin.QuotientLaw.hor : ∀ (l : List ℂ), l.length = n → ∀ (z : ℂ), G ((z + 1) :: l) = G (z :: l)
+  Gap.Laughlin.QuotientLaw.vert : ∀ (l : List ℂ),
+      l.length = n → ∀ (z : ℂ), G ((z + Complex.I) :: l) = Complex.exp (2 * A (z + l.sum)) * G (z :: l)
+constructor:
+  Gap.Laughlin.QuotientLaw.mk {n : ℕ} {G : List ℂ → ℂ}
+    (perm : ∀ {l k : List ℂ}, l.length = n + 1 → l.Perm k → G l = G k)
+    (axis : ∀ (l : List ℂ), l.length = n → Differentiable ℂ fun z => G (z :: l))
+    (line : ∀ (l : List ℂ), l.length + 1 = n → ∀ (a b : ℂ), Differentiable ℂ fun t => G ((a + t) :: (b - t) :: l))
+    (hor : ∀ (l : List ℂ), l.length = n → ∀ (z : ℂ), G ((z + 1) :: l) = G (z :: l))
+    (vert :
+      ∀ (l : List ℂ),
+        l.length = n → ∀ (z : ℂ), G ((z + Complex.I) :: l) = Complex.exp (2 * A (z + l.sum)) * G (z :: l)) :
+    QuotientLaw n G
+Gap.Laughlin.center_finrank : Module.finrank ℂ ↥centerSpace = 2
+Gap.Laughlin.unique_center {n : ℕ} {G : List ℂ → ℂ} (h : QuotientLaw n G) :
+  ∃! D, ∀ (l : List ℂ), l.length = n + 1 → G l = ↑D l.sum
+def Gap.Torus.Period.Theta.HasRegularQuotients : {M : ℕ} → 32 ≤ M → Even M → ℕ → Prop :=
+fun {M} h he n =>
+  ∀ (x : ↥(LinearMap.ker (restricted h he n))),
+    ∃ G,
+      QuotientLaw (n + 1) G ∧
+        ∀ (l : List ℂ), l.length = n + 2 → (Gap.Fock.Wave.amp (orbit h) (n + 2) l) ↑↑x = weight h l * G l * J l
+Gap.Torus.Period.Theta.half_kernel_eq_two_of_quotients (N : ℕ) (hn : 16 ≤ N) (hq : HasRegularQuotients ⋯ ⋯ (N - 2)) :
+  Module.finrank ℂ ↥(LinearMap.ker (halfFilling N hn)) = 2

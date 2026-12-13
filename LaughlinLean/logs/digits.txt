@@ -1,0 +1,21 @@
+aux, eta, trace and all ten three-body numerators OK
+finite three-body maximum required delta 30012210995690401687/559872000000000000000 at m = 3
+trace bound 1801 225 gives 17950386976727/100000000000000 157970667/24425000000
+trace bound 801 134 gives 19050386976727/100000000000000 45605023/6106250000
+D 0 generators 1 rank 1
+D 1 generators 0 rank 0
+D 2 generators 1 rank 1
+D 3 generators 1 rank 1
+D 4 generators 2 rank 2
+D 5 generators 1 rank 1
+D 6 generators 3 rank 3
+D 7 generators 2 rank 2
+D 8 generators 4 rank 4
+D 9 generators 3 rank 3
+D 10 generators 5 rank 5
+D 11 generators 4 rank 4
+D 12 generators 7 rank 6
+D 13 generators 5 rank 5
+D 14 generators 8 rank 7
+D 15 generators 7 rank 6
+all 274 ordered entries OK

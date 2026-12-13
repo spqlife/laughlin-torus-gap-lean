@@ -1,0 +1,84 @@
+# Laughlin 环面接触模型 · Lean 4 第五版
+
+**已证明一个带明确轨道和通道条件的固定粒子数谱隙下界。完整环面命题仍未解决。**
+
+最新入口是 `Gap.Torus.Period.sector_gap`，位于 `Gap/Torus.lean`。它对非零正能本征向量给出 λ ≥ 381/2000 = 0.1905。证明调用 v4 的 `Gap.Fock.fixed_gap`，本版重点是构造它所需的两个结构。新入口无需单独的 `Frame`、`Channels` 参数，但真实 LLL 截面、核与质心系数仍需提供证明。本文的 μ 是半径 6 的折回测度，ρ 是基本域的面积测度，记号与候选稿略有不同。
+
+## 证明路径
+
+```text
+Period + SectionData + SeriesData
+  → SeriesData.toFrame
+KernelData + Coefficients + Identities
+  → Period.channels
+toFrame + channels + 固定粒子数本征方程
+  → Period.sector_gap → λ ≥ 381/2000
+```
+
+取 `P := Gap.Torus.square M hM`，其中 `hM : 32 ≤ M`。边长 P.p = √(πM) ≥ 10。原问题可取 M = 2N、β = Fin M、n = N、k = N−2，扇区粒子数为 k+2，截断上限为 n+5。无量纲算子使用原有定义 H = ∫ b_z†² b_z² dρ。还需要证明此算子与物理投影接触作用的酉等价及 4πℓ_B²/g 的归一化。
+
+### Frame 的构造
+
+| 模块 | 内核已验证内容 |
+|---|---|
+| `Copies`、`Fold` | 每坐标用半开区间 (−P/2,P/2] 唯一取代表，再嵌入闭方形。基本域、盘、高斯都通过同一折回映射定义。ρ 采用面积除以 π，μ、γ 的质量为 36、5，分别受 4ρ、1.2699ρ 支配。 |
+| `Shift` | 半开与闭方形限制测度相等。平移不变性来自逐坐标周期积分。轨道只须在两个方向上各相差公共单位相位，双湮灭范数中的相位消失。 |
+| `Lattice` | 用整数绝对值的几何级数主控格点高斯。给定对角核展开，推出密度与 1 的误差至多 10⁻⁹。 |
+| `SquareFrame` | 折回后的标量积分等于未折回平面积分。对占据数组态逐坐标使用标量线性泛函，再作有限求和，得到所有 Fock 向量所需的结论。 |
+| `Polar`、`Radial` | 极坐标换元、径向有限和、支配收敛、半径 6 的 Parseval 等式、半径 5 的截断常数。 |
+| `Gaussian` | 对正项有限和用 5r²/4 换元，再令截断半径趋于无穷。高斯积分权重精确给出 (4/5)ʲ。 |
+| `Angular`、`OrbitSeries` | 证明不同整数角频率正交和有限维向量级数的角向 Parseval。将复线性泛函施于同一局部轨道级数，推导盘和高斯两套结论。 |
+
+一维高斯按两侧尾项求和。非零第 n 个周期的贡献不超过 (1/400)^|n|，故总和不超过 1.006。二维界 (5/4)·1.006² = 1.265045，足以使用旧接口中的 1.2699。盘覆盖用外接方形估计，每轴至多两次。边界零测及格点求和均纳入证明。
+
+### Channels 的构造
+
+| 旧条件 | 新结果和仍需提供的输入 |
+|---|---|
+| `ha`、`hg`、`hx`、`hx1` | `TorusGram` 和 `Torus` 从连续系数向量的积分 Gram 给出半正定性与范数非负。还要求三体相对一次系数向量为零。 |
+| `double` | `Cross` 对核平方分离相同及不同格矢，配方后按两个实坐标展开高斯，证明行积分界。由 `Double` 的厄米对称性与 Schur 估计得出比较。输入是两个核的共同格点表示、D 的连续性和厄米性，以及 2D 对双湮灭态的再生。 |
+| `disk` | `ContactDisk` 将 Q 变换成以 C±d/2 为两对位置的积分。半径 5 的开盘包含在基本域内。用零相对通道的圆周展开和系数归一化，推出 1.954·zZero ≤ Q。只取 D=0,…,15 的正项，各径向积分至少 0.977。 |
+| `small` | `Small` 以精确整数计算约束辅助表非星号条目的加权绝对值和，证明上界 430。`TorusGram` 用实际 jet 定义 √2 B_p、三体向量和交换子偏差。输入为 i,k≤6 的偏差界与 p≤3、j≤6 的三体范数界。可和性由 `three` 和旧版 `cost_bound` 提供。 |
+| `single` | `Exchange` 以 s=4|d|²/3 分离相对级数的偶次和奇次。由角向正交、积分交换和 Gamma 积分推出每阶系数 3(−1/2)ᵐ。仍需把原单收缩积分化为 `Identities.translated` 的积分并证明相应的奇偶展开。 |
+| `three`、`four`、`aux` | 质心旋转、生成元坐标以及正规排序后的加权辅助恒等式仍为输入。`aux` 中的误差现在是由 jet 和辅助表定义的 `jetError`。 |
+
+`KernelData.images` 使用同一族复数项 fᵢ。K = ∑ fᵢ，D = ∑ fᵢ²，‖fᵢ‖ = exp(−|w+Pi−z|²/2)。不同格矢的差为 k 时，取绝对值后配方得到 exp(−|Pk|²/4) 乘以一个中心平移的高斯。按 d²w/π 积分后该高斯及其周期像的总质量为 1。于是行积分至多 2∑_{k≠0}exp(−|Pk|²/4) ≤ 10⁻⁹。这部分没有假设行界或谱隙。
+
+`Commutator.table_bound` 对权重 u_x 用 48 倍整数表示。按 √(uv) ≤ (u+v)/2 计算非星号条目的上界，证书只用 `decide +kernel`。乘 13·10⁻⁹ 后得到 5.59·10⁻⁶，小于旧接口允许的 10⁻⁵。三体范数的实际估计、低阶核的 Cauchy 估计仍需独立证明。
+
+## 如何复跑
+
+使用 Lean 4.19.0、mathlib v4.19.0、Git、elan 和 Python 3.9 以上版本。从本文件所在目录运行。第一条命令只验清单、源文件和随包日志。
+
+```bash
+python -I -S verification/kernel.py --reports-only
+lake update
+lake exe cache get
+lake env python -I -S verification/kernel.py
+```
+
+最后一条命令在临时对象目录中串行编译，自动核对主入口及两个可选模块的公理输出。也可用原 Bash 路径 `lake env bash check.sh --extras`。较大块需要较多内存。本机单独编译 Optional/Sample.lean 时观察到工作集超过 7 GB。内存受限时可用不带 --extras 的 Bash 脚本只检查主图。包内不含 Lean、mathlib 缓存或编译对象。Windows 读写脚本已显式指定 UTF-8。
+
+本次实际运行环境为 Windows x64 官方 Lean 4.19.0，提交 6caaee842e94。使用对应版本 mathlib 源码、清单固定的依赖与官方缓存，直接设置 LEAN_PATH 调用 Lean。下载缓存时省去无关的 ProofWidgets 前端资源，未更改数学库证明或内核。先从空目录重编 v4 的 53 个模块及原入口，再只带入这些模块的对象文件，逐一重编 17 个 v5 模块和两个可选文件及总入口。未测试从头执行 Lake 网络下载的路径。
+
+- `logs/v5-base.log` 与 `logs/v5-new.log` 记录两阶段运行。`MainCheck.log` 是 114 项公理输出，`ExtraCheck.log` 是可选模块的输出。只出现 propext、Classical.choice、Quot.sound 或其子集。
+- 原来的 53 个主模块逐文件与 v4 哈希比对一致。`Optional/Fast.lean` 沿用旧定理名，改为直接引用 `Gap.kernelAssembly`。主入口仍不导入 Optional。
+- `history/` 留存旧说明、旧入口日志和清单。旧版日志不代表本轮运行。旧版代数证书详见 `history/README-v3.md`，Fock 空间和算子链详见 `history/README-v4.md`。
+
+## 主动证伪
+
+```bash
+python -I -S verification/fock_exact.py
+python -I -S verification/verify_gap.py
+python -I -S verification/torus_audit.py
+python -I -S verification/digits.py
+python -I -S verification/negative.py
+python -I -S verification/fold_probe.py
+```
+
+结果见 `logs/v5-tests.log`。精确测试包括 252 组模式对、274 个有序矩阵条目和两项单位扰动负对照。旧脚本中的 0.145 核验属于较早版本，`digits.py` 同时检查了改进常数。
+
+新增的 `fold_probe.py` 从平面核和磁平移相位直接计算，使用有限格点窗口、双精度中点求积。M=32 且每轴 32 个中点时，相位符号翻转在平方后发生混叠，错误公式的偏差也小于 10⁻¹¹。改用 47 和 64 个中点可分别检出约 0.487 和 0.802 的偏差。保留了这组会漏检的网格，也检验了奇数磁通 M=33。数值采样只用于找错。
+
+M=4 的采样给出明显违反覆盖界的例子。另有独立的 Lean 结论 `mass_obstruction`，由 μ(全域)=36 与 μ≤4ρ 推出 ρ(全域)≥9。因此质量 M<9 的基本域必须修改参数或另证。这不构成对小磁通谱隙的反例。
+

@@ -1,0 +1,118 @@
+All 70 v5 Gap modules and two optional modules byte-identical. v5 ZIP SHA256 c8f0b0a1a73fdf910bdc91f76aac7ef18e96ad88f170a6cc88720cfa33bd850f
+python -I -S verification/fock_exact.py
+Gaussian integer checks passed for particle numbers 0..6
+28 states, 84 occupation bounds, 28 signed normal-order identities
+252 ordered mode pairs: exact CCR, commutation and complex contact-square formula
+rejections with conjugated kernel: 118
+rejections with single coefficient changed from 4 to 2: 144
+rejections with double coefficient changed from 2 to 1: 180
+python -I -S verification/verify_gap.py
+trace = 4061329718046203/600000000000000
+eta = 53255151323273/100000000000000
+m 0 margin >= 8875975 / 10^9
+m 2 margin >= 4624906 / 10^9
+m 3 margin >= 3354269 / 10^9
+m 4 margin >= 2439671 / 10^9
+m 5 margin >= 1774212 / 10^9
+m 6 margin >= 1290455 / 10^9
+m 7 margin >= 938634 / 10^9
+m 8 margin >= 3236670 / 10^9
+m 9 margin >= 496348 / 10^9
+m 10 margin >= 6316747 / 10^9
+m 11 margin >= 998472 / 10^9
+D 0 rank 1 OK
+D 1 rank 0 OK
+D 2 rank 1 OK
+D 3 rank 1 OK
+D 4 rank 2 OK
+D 5 rank 1 OK
+D 6 rank 3 OK
+D 7 rank 2 OK
+D 8 rank 4 OK
+D 9 rank 3 OK
+D 10 rank 5 OK
+D 11 rank 4 OK
+D 12 rank 6 OK
+D 13 rank 5 OK
+D 14 rank 7 OK
+D 15 rank 6 OK
+PASS
+python -I -S verification/torus_audit.py
+t 0 positive definite, order 23
+t 1 positive definite, order 25
+t 2 positive definite, order 25
+t 3 positive definite, order 23
+eta 53255151323273/100000000000000 trace 4061329718046203/600000000000000
+m 0 margin 7117644500244911/801900000000000000
+m 2 margin 448754251705803251/97029900000000000000
+m 3 margin 3580109004309598313/1067328900000000000000
+m 4 margin 1193468783931272179/489192412500000000000
+m 5 margin 89505397914106231/50447967539062500000
+m 6 margin 2864437729721627431/2219710571718750000000
+m 7 margin 2546495105546582869/2712979587656250000000
+m 8 margin 1738641977305981215949/537169958355937500000000
+m 9 margin 5865718847080206824497/11817739083830625000000000
+m 10 margin 9227477384157/1460795753528320
+m 11 margin 32088411549057/32137506577623040
+D 0 strict positive on image, rank 1 generators 1
+D 1 strict positive on image, rank 0 generators 0
+D 2 strict positive on image, rank 1 generators 1
+D 3 strict positive on image, rank 1 generators 1
+D 4 strict positive on image, rank 2 generators 2
+D 5 strict positive on image, rank 1 generators 1
+D 6 strict positive on image, rank 3 generators 3
+D 7 strict positive on image, rank 2 generators 2
+D 8 strict positive on image, rank 4 generators 4
+D 9 strict positive on image, rank 3 generators 3
+D 10 strict positive on image, rank 5 generators 5
+D 11 strict positive on image, rank 4 generators 4
+D 12 strict positive on image, rank 6 generators 7
+D 13 strict positive on image, rank 5 generators 5
+D 14 strict positive on image, rank 7 generators 8
+D 15 strict positive on image, rank 6 generators 7
+lower coefficients h, Q: 145277989/1000000000 42643921/19540000000
+INDEPENDENT PASS
+python -I -S verification/digits.py
+aux, eta, trace and all ten three-body numerators OK
+finite three-body maximum required delta 30012210995690401687/559872000000000000000 at m = 3
+trace bound 1801 225 gives 17950386976727/100000000000000 157970667/24425000000
+trace bound 801 134 gives 19050386976727/100000000000000 45605023/6106250000
+D 0 generators 1 rank 1
+D 1 generators 0 rank 0
+D 2 generators 1 rank 1
+D 3 generators 1 rank 1
+D 4 generators 2 rank 2
+D 5 generators 1 rank 1
+D 6 generators 3 rank 3
+D 7 generators 2 rank 2
+D 8 generators 4 rank 4
+D 9 generators 3 rank 3
+D 10 generators 5 rank 5
+D 11 generators 4 rank 4
+D 12 generators 7 rank 6
+D 13 generators 5 rank 5
+D 14 generators 8 rank 7
+D 15 generators 7 rank 6
+all 274 ordered entries OK
+python -I -S verification/negative.py
+search/data unit perturbation rejected
+Gap/Four.lean unit perturbation rejected
+python -I -S verification/fold_probe.py
+M=32 max sampled Gaussian=1.2500000001 disk=2 square=4
+M=33 max sampled Gaussian=1.2500000000 disk=2 square=4
+M=40 max sampled Gaussian=1.2500000000 disk=2 square=4
+M=4 max sampled Gaussian=1.4754257488 disk=12 square=16
+Aliasing detected at grid=M=32. This grid cannot reject the wrong phase.
+M=32 grid=32^2 reproduction error=5.017e-15 wrong phase=9.15e-15 row=9.72924e-11
+M=32 grid=47^2 reproduction error=4.769e-15 wrong phase=0.487 row=9.72924e-11
+M=32 grid=64^2 reproduction error=5.894e-15 wrong phase=0.8022 row=9.72923e-11
+M=33 grid=32^2 reproduction error=2.887e-15 wrong phase=0.1504 row=4.43593e-11
+M=33 grid=47^2 reproduction error=2.742e-15 wrong phase=0.4837 row=4.43593e-11
+M=33 grid=64^2 reproduction error=3.801e-15 wrong phase=0.8058 row=4.43593e-11
+Poisson tail at 25 through degree 15 = 0.022293021307
+PASS (sampling only)
+python -I -S verification/theta_probe.py
+M=32, image err=1.68e-14, omit cocycle=5.4e-15, max jet err=5.8e-13, wrong gauge=40.7, 8-grid alias=2.48e-05, pair err=4.23e-16, omit factor 2=0.114
+M=33, image err=1.95e-14, omit cocycle=1.76, max jet err=1.47e-13, wrong gauge=43.1, 8-grid alias=2.48e-05, pair err=2.22e-15, omit factor 2=0.117
+python -I -S verification/rotation_probe.py
+Exact rotation rows T=0..9: 385 entries, 366 rejections with a wrong sign

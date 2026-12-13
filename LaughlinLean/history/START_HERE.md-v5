@@ -1,0 +1,21 @@
+# 环面 Laughlin 谱隙 · 第五次交接
+
+**结论仍有条件。** `Gap.Torus.Period.sector_gap` 已把正方形基本域、局部轨道展开和部分通道估计接入原来的固定粒子数证明。下界仍为无量纲的 381/2000。还没有为真实最低朗道能级构造全部输入，不能据此宣布环面统一谱隙已解决。
+
+## 先看什么
+
+1. 读 `README.md` 的假设表和 `Gap/Torus.lean`。从 `sector_gap` 逆向检查 `KernelData`、`Coefficients` 和 `Identities`，尤其是 `translated`、`aux`、`three`、`four`。
+2. `Gap/OrbitSeries.lean` 的 `SectionData.SeriesData.toFrame` 定义轨道输入。下层的质量、覆盖、平移、Parseval 和 Bessel 已由 Lean 推出。原来的 `Gap/Frame.lean`、`Gap/Spectrum.lean` 及其他 51 个 v4 主模块保持原样。
+3. 检查 `logs/v5-base.log`、`logs/v5-new.log`、`MainCheck.log` 和 `logs/v5-tests.log`，再按 README 复跑。浮点采样会混叠，不能替代内核证明。
+4. 数学背景见 `paper/Laughlin-Torus-v2.md`。该稿使用较早的 0.145 常数。v5 保留 v4 的 0.1905 条件性常数，未改论文和 SDP 数据。
+
+## 最值得继续的三步
+
+- **从真实截面构造轨道数据。** 对 M≥32 取 `P := Gap.Torus.square M hM`，`β := Fin M`。以全纯规范构造连续的平面轨道 `u`，证明两个磁平移律和归一化局部幂级数。对角格点展开仍需给出，注意 `SeriesData.images` 量化整个平面。只需要模平方周期，不能把截面当作普通周期函数。
+- **从投影证明再生。** `KernelData.D` 是相同格矢项的平方和，完整的加倍电荷核是 `2*D`。证明 `images` 与 `repro` 后，`row_bound`、`double_of_images` 会处理不同格矢项、求和、积分和 Schur 界。无需额外提供行列范数估计。
+- **证明质心恒等式。** 先由全纯相对展开构造 `Coefficients`。证明三体一次项为零、质心阶正交和旋转矩阵对应，进而解决 `three`、`tripleBound` 和 `four`。单收缩所需的展开到平面及质心平移仍在 `translated` 内。四体零相对通道还要证明 `diagonalSeries` 和 `diagonalNorm`。最后核对辅助平方的加权 Gram 恒等式 `aux` 及低阶 jet 交换子界 `comm`。
+
+## 不可忽略的限制
+
+`mass_obstruction` 给出必要条件 ρ(全域) ≥ 9。对质量 M 的基本域，M<9 时无法沿用盘质量 36、覆盖 4。这只否定该参数选择。M<32 的物理谱隙、正交完备性、与玻色对称幂的酉等价、接触项单位换算仍待处理。附录没有新增结论。
+

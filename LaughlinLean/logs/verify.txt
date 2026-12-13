@@ -1,0 +1,30 @@
+trace = 4061329718046203/600000000000000
+eta = 53255151323273/100000000000000
+m 0 margin >= 8875975 / 10^9
+m 2 margin >= 4624906 / 10^9
+m 3 margin >= 3354269 / 10^9
+m 4 margin >= 2439671 / 10^9
+m 5 margin >= 1774212 / 10^9
+m 6 margin >= 1290455 / 10^9
+m 7 margin >= 938634 / 10^9
+m 8 margin >= 3236670 / 10^9
+m 9 margin >= 496348 / 10^9
+m 10 margin >= 6316747 / 10^9
+m 11 margin >= 998472 / 10^9
+D 0 rank 1 OK
+D 1 rank 0 OK
+D 2 rank 1 OK
+D 3 rank 1 OK
+D 4 rank 2 OK
+D 5 rank 1 OK
+D 6 rank 3 OK
+D 7 rank 2 OK
+D 8 rank 4 OK
+D 9 rank 3 OK
+D 10 rank 5 OK
+D 11 rank 4 OK
+D 12 rank 6 OK
+D 13 rank 5 OK
+D 14 rank 7 OK
+D 15 rank 6 OK
+PASS

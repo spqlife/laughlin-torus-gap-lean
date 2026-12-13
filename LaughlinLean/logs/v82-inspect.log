@@ -1,0 +1,91 @@
+structure Gap.Laughlin.Rigidity.Admissible (V : Functions) (n : ℕ) (F : List ℂ → ℂ) : Prop
+number of parameters: 3
+fields:
+  Gap.Laughlin.Rigidity.Admissible.sym : ∀ {l k : List ℂ}, l.Perm k → F l = F k
+  Gap.Laughlin.Rigidity.Admissible.mem : ∀ (l : List ℂ), l.length = n + 1 → (fun z => F (z :: l)) ∈ cut V l
+constructor:
+  Gap.Laughlin.Rigidity.Admissible.mk {V : Functions} {n : ℕ} {F : List ℂ → ℂ}
+    (sym : ∀ {l k : List ℂ}, l.Perm k → F l = F k)
+    (mem : ∀ (l : List ℂ), l.length = n + 1 → (fun z => F (z :: l)) ∈ cut V l) : Admissible V n F
+Gap.Laughlin.Rigidity.factor {V : Functions} {n : ℕ} (H : Model V n) [FiniteDimensional ℂ ↥V] {F : List ℂ → ℂ}
+  (hf : Admissible V n F) : ∃ D, ∀ (l : List ℂ), l.length = n + 2 → F l = ↑D l.sum * J l
+Gap.Laughlin.Rigidity.amp_factor {β : Type} [Fintype β] (U : ℂ → β → ℂ)
+  (hu : ∀ (i : β), Differentiable ℂ fun z => U z i) [DecidableEq β] (n : ℕ) (hm : Fintype.card β ≤ 2 * (n + 2))
+  (ht : ∀ (l : List ℂ), l.length = n + 1 → ∀ (D : ↥centerSpace), (trial l) D ∈ LinearMap.range (synthesis U))
+  (x : Gap.Fock.Space β (n + 2)) (hc : ∀ (z : ℂ) (l : List ℂ), (Gap.Fock.Wave.amp U (n + 2) (z :: z :: l)) x = 0) :
+  ∃ D, ∀ (l : List ℂ), l.length = n + 2 → (Gap.Fock.Wave.amp U (n + 2) l) x = ↑D l.sum * J l
+def Gap.Torus.Period.Theta.HasRegularQuotients : {M : ℕ} → 32 ≤ M → Even M → ℕ → Prop :=
+fun {M} h he n =>
+  ∀ (x : ↥(LinearMap.ker (restricted h he n))),
+    ∃ G,
+      QuotientLaw (n + 1) G ∧
+        ∀ (l : List ℂ),
+          l.length = n + 2 → (Gap.Fock.Wave.amp (Theta.orbit h) (n + 2) l) ↑↑x = Theta.weight h l * G l * J l
+Gap.Torus.Period.Theta.regular_quotients {M : ℕ} (h : 32 ≤ M) (he : Even M) (n : ℕ) (hm : M = 2 * (n + 2)) :
+  HasRegularQuotients h he n
+Gap.Torus.Period.Theta.half_kernel_eq_two (N : ℕ) (hn : 16 ≤ N) :
+  Module.finrank ℂ ↥(LinearMap.ker (halfFilling N hn)) = 2
+Gap.Torus.Period.Theta.half_exact_ground_gap (N : ℕ) (hn : 16 ≤ N) :
+  0 ∈ spectrum ℂ (halfFilling N hn) ∧
+    Module.finrank ℂ ↥(LinearMap.ker (halfFilling N hn)) = 2 ∧
+      (∃ z ∈ spectrum ℂ (halfFilling N hn), 381 / 2000 ≤ z.re) ∧
+        ∀ z ∈ spectrum ℂ (halfFilling N hn), z.im = 0 ∧ (z = 0 ∨ 381 / 2000 ≤ z.re)
+def Gap.Torus.Period.Theta.Many : {M : ℕ} → 32 ≤ M → ℕ → (List ℂ → ℂ) → Prop :=
+fun {M} h n F =>
+  (∀ (l : List ℂ), l.length ≠ n → F l = 0) ∧
+    Gap.Fock.Wave.Symmetric F ∧ ∀ (l : List ℂ), ∃ g, IsLLL (Theta.boundary h) g ∧ ∀ (z : ℂ), F (z :: l) = sectionAt g z
+def Gap.Torus.Period.physicalArea : (P : Gap.Torus.Period) → ℝ → MeasureTheory.Measure P.Cell :=
+fun P b =>
+  MeasureTheory.Measure.map (P.fold ∘ toMagnetic b) (MeasureTheory.volume.restrict (toMagnetic b ⁻¹' P.I ×ˢ P.I))
+def Gap.Torus.Period.physicalContact : Gap.Torus.Period → ℝ → ℝ → ℕ → (List ℂ → ℂ) → ℝ :=
+fun P g b n F =>
+  g * ((↑n + 2) * (↑n + 1) / 2) *
+    ∫ (z : P.Cell), P.physicalNorm b n fun l => F (P.posC z :: P.posC z :: l) ∂P.physicalArea b
+def Gap.Torus.Period.Theta.PhysicalEigen : {M : ℕ} → 32 ≤ M → ℕ → ℝ → ℝ → ℂ → Prop :=
+fun {M} h n g b e =>
+  ∃ F,
+    Many h (n + 2) F ∧
+      F ≠ 0 ∧
+        ∀ (P : List ℂ → ℂ),
+          Many h (n + 2) P →
+            polarForm ((Gap.Torus.square M h).physicalContact g b n) P F =
+              e * polarForm ((Gap.Torus.square M h).physicalNorm b (n + 2)) P F
+Gap.Torus.Period.Theta.physical_spectrum_iff {M n : ℕ} (h : 32 ≤ M) (he : Even M) {g b : ℝ} (hg : 0 < g) (hb : 0 < b)
+  (e : ℂ) : PhysicalEigen h n g b e ↔ ↑(2 * unitArea b / g) * e ∈ spectrum ℂ (restricted h he n)
+Gap.Torus.Period.Theta.physical_wave_gap (N : ℕ) (hn : 16 ≤ N) {g b : ℝ} (hg : 0 < g) (hb : 0 < b) {e : ℂ}
+  (heig : PhysicalEigen ⋯ (N - 2) g b e) : e.im = 0 ∧ (e = 0 ∨ 381 / (8000 * Real.pi) * (g / b ^ 2) ≤ e.re)
+def Gap.Torus.Period.dbar2 : (ℂ → ℂ) → ℂ → ℂ :=
+fun s z => (fderiv ℝ s z) 1 + Complex.I * (fderiv ℝ s z) Complex.I
+def Gap.Torus.Period.MagneticZero : {P : Gap.Torus.Period} → P.Boundary → (ℂ → ℂ) → Prop :=
+fun {P} B s =>
+  Differentiable ℝ s ∧
+    (∀ (z : ℂ), dbar2 s z + z * s z = 0) ∧ ∀ (k : Gap.Torus.Period.Lattice) (w : ℂ), s (w + P.vec k) = B.chi k w * s w
+def Gap.Torus.Period.Theta.MagneticMany : {M : ℕ} → 32 ≤ M → ℕ → (List ℂ → ℂ) → Prop :=
+fun {M} h m F =>
+  (∀ (l : List ℂ), l.length ≠ m → F l = 0) ∧
+    Gap.Fock.Wave.Symmetric F ∧ ∀ (l : List ℂ), MagneticZero (Theta.boundary h) fun z => F (z :: l)
+def Gap.Torus.Period.Theta.MagneticEigen : {M : ℕ} → 32 ≤ M → ℕ → ℝ → ℝ → ℂ → Prop :=
+fun {M} h m g b e =>
+  ∃ F,
+    MagneticMany h (m + 2) F ∧
+      F ≠ 0 ∧
+        ∀ (P : List ℂ → ℂ),
+          MagneticMany h (m + 2) P →
+            polarForm ((Gap.Torus.square M h).physicalContact g b m) P F =
+              e * polarForm ((Gap.Torus.square M h).physicalNorm b (m + 2)) P F
+def Gap.Torus.Period.Theta.magneticSpec : (N : ℕ) → 16 ≤ N → ℝ → ℝ → Set ℂ :=
+fun N hn g b => {e | MagneticEigen ⋯ (N - 2) g b e}
+Gap.Torus.Period.magnetic_zero_iff {P : Gap.Torus.Period} (B : P.Boundary) (s : ℂ → ℂ) :
+  MagneticZero B s ↔ ∃ f, IsLLL B f ∧ s = sectionAt f
+Gap.Torus.Period.Theta.magnetic_spectrum_iff (N : ℕ) (hn : 16 ≤ N) {g b : ℝ} (hg : 0 < g) (hb : 0 < b) (e : ℂ) :
+  e ∈ magneticSpec N hn g b ↔ ↑(4 * Real.pi * b ^ 2 / g) * e ∈ spectrum ℂ (halfFilling N hn)
+Gap.Torus.Period.Theta.magnetic_ground_gap (N : ℕ) (hn : 16 ≤ N) {g b : ℝ} (hg : 0 < g) (hb : 0 < b) :
+  0 ∈ magneticSpec N hn g b ∧
+    (∃ e ∈ magneticSpec N hn g b, 0 < e.re) ∧
+      ∀ e ∈ magneticSpec N hn g b, e.im = 0 ∧ (e = 0 ∨ 381 / (8000 * Real.pi) * (g / b ^ 2) ≤ e.re)
+Gap.Torus.Period.Theta.finite_prefix_gap (S : ℕ → Set ℝ) (hf : ∀ N ∈ Set.Ico 2 16, (S N).Finite)
+  (hp : ∀ N ∈ Set.Ico 2 16, ∀ x ∈ S N, 0 < x) :
+  ∃ c,
+    0 < c ∧
+      (∀ N ∈ Set.Ico 2 16, ∀ x ∈ S N, c ≤ x) ∧
+        ∀ (N : ℕ) (hn : 16 ≤ N) (g b : ℝ), 0 < g → 0 < b → ∀ e ∈ magneticSpec N hn g b, e ≠ 0 → c * (g / b ^ 2) ≤ e.re

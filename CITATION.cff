@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or reference this Lean 4 formalization or accompanying notes, please cite this repository."
+type: software
+title: "Square-Torus Laughlin Model Spectral Gap: Lean 4 Formalization (v8.3)"
+version: "8.3.0"
+date-released: "2026-12-13"
+authors:
+  - alias: "spqlife"
+repository-code: "https://github.com/spqlife/laughlin-torus-gap-lean"
+license: "Apache-2.0"
+keywords:
+  - Lean 4
+  - formal verification
+  - mathematical physics
+  - Laughlin state
+  - spectral gap
+  - fractional quantum Hall effect
+  - torus

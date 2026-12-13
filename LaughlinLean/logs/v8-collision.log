@@ -1,0 +1,5 @@
+N 3 det error 2.4052e-107 triple |ratio-64| 3.6191e-25 translated quotient error 6.9394e-93 defective |ratio-32| 1.6588e-25
+N 16 det error 2.6966e-105 triple |ratio-64| 7.5287e-25 translated quotient error 6.9394e-93 defective |ratio-32| 3.9147e-25
+N 17 det error 4.579e-105 triple |ratio-64| 7.2815e-25 translated quotient error 6.9394e-93 defective |ratio-32| 3.7894e-25
+N 24 det error 3.2129e-105 triple |ratio-64| 7.1941e-25 translated quotient error 6.9394e-93 defective |ratio-32| 3.7427e-25
+PASS. Numerical diagnostics only.

@@ -1,0 +1,61 @@
+# Laughlin 环面接触模型 · Lean 4 第六版
+
+新入口 `Gap.Torus.Period.Landau.gap` 位于 `Gap/LandauGap.lean`。若满足下面的模型和代数条件，固定粒子数扇区中的非零正能本征向量满足 **λ ≥ 381/2000 = 0.1905**。原本征方程、哈密顿量定义和 SDP 证书保持不变。
+
+## 怎样阅读定理
+
+- 对磁通 M≥32 可以取 `P := Gap.Torus.square M hM`，边长 √(πM)≥10。物理目标取 M=2N、β=Fin M、扇区粒子数 k+2=N。主定理对抽象有限指标和允许的截断参数成立。构造具体物理模型还需证明正交完备、酉等价及接触作用的单位换算。
+- `Landau` 要求边界乘子 B、有限维整函数 f、所有格矢的磁平移律与全平面两点投影核的格点像展开。最后一条比 v5 的单独对角展开强。基于它可统一证明密度界、双收缩核再生和 jet 交换子估计。未证明每个磁通存在这样的 f。
+- `Tensors` 只提供辅助向量和四体生成元向量。`Landau.V` 自行构造三体向量与四体对角向量。不需要另传 `SeriesData`、`KernelData`、`Frame`、`Channels` 或三体能量序列。
+- `Remaining` 仅有三项。它们都是定理前提，不是全局公理。
+
+| 前提 | 还缺什么 | 可复用的成果 |
+|---|---|---|
+| generators | d<16 的四体对角向量逐点展开 | `diag_gram` 由此推出积分等于两倍零通道，并给出四体零阶关系。逐点展开强于 v5 的积分条件。 |
+| four | 总阶 1 至 30 的四体角模质量关系 | 旧的整数生成元函数、Gram 正性、有限矩与盘估计已保留。 |
+| aux | 辅助 Gram 与能量、三体、四体、交换误差的等式 | 已有实际 `jetError` 的界。非对角系数和正规排序的精确匹配仍要证明。 |
+
+## 新证明的关键环节
+
+### 从轨道到 Frame 与双收缩
+
+`Gauge` 中的物理截面为 exp(−|z|²/2) f(z)。局部整函数为 exp(−|z|²/2−d z̄) f(z+d)。`CircleModes` 在圆周上提取 Taylor 系数，同时证明系数随中心连续。`Landau.S` 以 √(j!) 归一化，接入原本的测度、Parseval 和 Bessel 证明。
+
+`Tiling` 建立半开方形基本域的铺砌，证明可积连续向量函数的格点求和积分公式。`Squared` 取相同格矢的像项平方和 D。`GaussianMean` 用极坐标、全纯角平均和高斯积分证明 exp(−b|d|²) 加权平均等于 π/b 乘原点值。`Reproduce` 中 b=2，基本域面积测度除以 π，所以再生核为 2D。交叉格矢项沿用旧的 Schur 估计。
+
+`KernelTail` 和 `JetBound` 在单位圆上把单粒子核与平面核比较，连续提取两个复变量的角模。未归一化误差至多 1/800000000000。乘 √(i!j!)≤720 得到至多 9×10⁻¹⁰，覆盖 i,j≤6。没有对高阶 jet 假设近似正交。
+
+### 单收缩和三体展开
+
+`Relative` 取两点位移 d/√6，第三点位移 −2d/√6。对重合点求导，三个导数因湮灭算子交换而相消。四体对角位移选取 ±d/2，直接给出对角圆周展开。
+
+`SinglePlane` 用磁平移相位展开单收缩到全平面。`HolomorphicIntegral` 和 `CenterShift` 对紧胞上的参数积分求导。交换内积两端再平移积分域，证明该积分及其共轭都是全纯函数，因此它是常数。`ChargeThree` 和 `TransportCenter` 将此结论应用于电荷三的系数。`ExchangeFubini` 以可积高斯控制联合积分。`ExchangeRadial`、`ParityModes`、`Transport` 完成 s=4|d|²/3 的换元与奇偶分解，接入原 `single_of_parity`，得到系数 3(−1/2)ᵐ。
+
+`TotalParseval`、`MovingThree`、`MixSeries` 和 `ThreeMix` 移动第三点并平移质心，比较两个收敛的生成函数，给出每个自然数 j 的三体混合关系。没有预设无限级数可和性。
+
+`AnnihilationSeries` 至 `TripleBudget` 令前两点位移均为 a·d，第三点为 d，按 d 的总阶 T 取系数。质心与相对变量的比例分别为 (2a+1)/√3 和 √6(a−1)/3。两者模平方之和是 1+2|a|²。用低阶能量总和减去每个 Xₘ，形成非负权重。对 a 再作角平均并比较幂级数系数，推出每个 p≤T≤9 的范数界。由此覆盖 p<4、j<7 的全部 28 组，并消去旧 `tripleBound` 条件。
+
+## 核验与续跑
+
+Windows x64 官方 Lean 4.19.0，提交 6caaee842e94，mathlib v4.19.0。直接配置 LEAN_PATH 使用对应的库缓存。没有改 Lean 内核或数学库证明。旧的 70 个主模块和两个可选模块与 v5 哈希一致。`logs/v6-base.log` 记录 v5 的空目录复编，旧入口报告与原版逐字节相同。`logs/v6-new.log` 记录第一阶段的 86 模块入口及可选检查。之后使用原地增量对象，仅检查新文件和改动的入口。`MainCheck.log` 是最终 103 模块主图的 181 项报告，`ExtraCheck.log` 是两个可选结果。只出现 propext、Classical.choice、Quot.sound 或其子集。
+
+同机换账号请直接用 START_HERE 的续跑脚本。源码包不含工具链和二进制对象。独立复验时，第一条命令只核对随包清单和日志。其余是另一台机器上从源码全量复验的可选路径，本次未从头测试 Lake 联网下载。
+
+```bash
+python -I -S verification/kernel.py --reports-only
+lake update
+lake exe cache get
+lake env python -I -S verification/kernel.py
+```
+
+## 证伪尝试
+
+`logs/v6-tests.log` 含实际运行记录。可在包根目录用 `python -I -S verification/脚本名.py` 分别运行。
+
+- `theta_probe` 直接求和 theta 轨道，与独立格点像核比较。M=32、33 的最大差约 2×10⁻¹⁴。删去奇磁通符号时 M=32 漏检，M=33 偏差约 1.76。`Cocycle.lean` 另证了若两个轴向乘子均为 1，奇磁通的对角乘子不能为 1。
+- 角向只取 8 点会产生约 2.48×10⁻⁵ 的虚假 jet 误差。改用 64 点后误差低于 6×10⁻¹³。漏掉再生核的 2 导致约 0.11 的偏差。这些都是有限窗口双精度诊断。
+- `rotation_probe` 用整数和有理数独立核对总阶 0 到 9 的 385 个旋转矩阵内积，故意改变一个符号后 366 项失败。
+- 复跑旧 `fock_exact`、`verify_gap`、`torus_audit`、`digits`、`negative`、`fold_probe`。历史脚本部分使用旧稿的 0.145。旧说明与旧入口保存在 `history/`。
+
+`mass_obstruction` 仅排除质量小于 9 时沿用原盘参数。它不否定小磁通的物理谱隙。
+

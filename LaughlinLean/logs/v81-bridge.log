@@ -1,0 +1,4 @@
+'Gap.Torus.Period.Theta.kerAmp_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Torus.Period.Theta.kerAmp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Torus.Period.Theta.kernel_upper_of_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Torus.Period.Theta.half_kernel_eq_two_of_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]

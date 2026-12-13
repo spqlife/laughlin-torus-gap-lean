@@ -1,0 +1,68 @@
+# 方形环面接触哈密顿量的谱排除定理 · Lean 4 第七版
+
+## 结论与范围
+
+在包中定义的方形环面 theta 轨道模型上，令粒子数 N≥16，磁通 M=2N。哈密顿量限制在恰有 N 个粒子的占据数扇区。Lean 已证明其复谱包含于 **{0} ∪ [381/2000, ∞)**。这里 381/2000 = 0.1905，常数与 N 无关。精确入口位于 [Gap/HalfFilling.lean](Gap/HalfFilling.lean)。
+
+```lean
+theorem half_filling_gap (N : ℕ) (hN : 16 ≤ N) {z : ℂ}
+    (hz : z ∈ spectrum ℂ (halfFilling N hN)) :
+    z.im = 0 ∧ (z = 0 ∨ (381:ℝ)/2000 ≤ z.re)
+```
+
+命名空间为 `Gap.Torus.Period.Theta`。定理的参数只有粒子数、下界、候选谱点和谱成员关系。`spectrum_gap` 进一步允许任意偶磁通 M≥32 和粒子数 m+2≥5。抽象轨道族接口 `Landau.fixed_landau_gap` 仍可用于非零正能本征向量，`Landau.coercive` 给出任意截断态的二次型不等式。
+
+**数学边界**　这里证明的是谱排除。结论未给出零特征值存在性、简并度或精确首个正特征值。尚未在 Lean 中证明这些轨道对另行定义的连续最低朗道能级空间构成正交完备基，也未建立与第一量子化对称波函数模型的酉等价及单位换算。当前界只使用下述算子归一化。将它用于其他哈密顿量或实验能量单位前需要单独证明对应关系。
+
+## 算子的具体含义
+
+- 令 p=√(πM)，r=p/M，c=(2/M)^(1/4)。方形胞边长为 p，测度 ρ 为面积测度除以 π，两个轴向乘子为 1。轨道指标 i 取 0 到 M−1。
+- 在 z=x+iy 处，轨道是 c 乘以下列各项之和，求和指标为 t=i+Mn，n 遍历整数。该写法便于独立数值核对。
+
+```text
+exp(−(y+rt)² + i_unit x(y+2rt))
+```
+
+  其中 i_unit 是虚数单位。Lean 用全纯部分 `Theta.f` 和高斯因子 `dress` 表示。`Theta.residue_series` 展开为按剩余类求和的复指数。`Theta.full_product` 对乘积级数按两个 Fourier 指标之差重新分组，`Theta.poisson` 用 `Complex.tsum_exp_neg_quadratic` 完成变换。`Theta.gauss_right` 和 `square_phase` 使用偶磁通使格点相位为 1。利用像核的平移公式与有限维内积的正定性推出 `Theta.magnetic`。整个构造由 `Theta.model` 汇总。
+- `Gap.Fock.annihilate` 的轨道系数为 uᵢ，`create` 的系数为其复共轭。令 A(z) 为按轨道系数加权的湮灭算子。H 为 (A(z)²)† A(z)² 对 ρ 的积分，没有额外乘 1/2。具体可查 `vertex`、`hamiltonian`、`fixedHamiltonian`。半填充入口的截断和扇区编号均为 N−2+2，在 N≥16 时均为 N。
+- `Landau.eigen_gap` 用对称性和正性处理复本征值。有限维谱与本征值的等价给出复谱定理。证明没有假设谱值预先为实数或正数。
+
+## 从 Frame 到 Channels
+
+v6 的 `Landau.S.toFrame` 将磁轨道和 jet 展开接入折叠测度、平移、Parseval 与 Bessel 估计。v6 的单收缩、双收缩、三体混合和交换误差估计仍沿用原证明。具体分析见 [第六版说明](history/README.md-v6)。v7 的 `Landau.tensors` 提供全部辅助与生成元向量，`Landau.remaining` 对该构造证明以下三项。v6 的结构与旧定理签名保留，用于兼容和对照。
+
+| 原条件 | 已核验的结论 | 证明路径 |
+|---|---|---|
+| generators | 任意自然数阶的逐点对角恒等式 | 对四个湮灭算子的齐次 Taylor 项作置换对称化。利用幂和递推和容斥，将零质心限制多项式写入原 e₂、e₃、e₄ 生成元张成空间。见 `SymmetricSpan` 至 `GeneratorDiagonal`。 |
+| four | 任意总阶的双湮灭质量公式 | `BinOrtho` 证明带阶乘权重的旋转矩阵关系。相对坐标与质心分离后，逐阶比较收敛的生成函数并取加权迹，得到 `Landau.four_modes`。 |
+| aux | 原整数表的完整辅助 Gram 恒等式 | `ThreeGram`、`PhiGram` 从复多项式范数恢复混合内积。`ClusterMass` 处理星号项。`NormalOrder` 交换算子，保留实际核误差。`ThreeBlock` 和 `FourBlock` 处理整数除法与收缩系数，`AuxiliaryRow` 和 `LandauChannels` 合并。 |
+
+四体混合系数使用位移 (u,u,y,w)。相对变量是 2u−y−w 和 2(y−w)，质心为 (2u+y+w)/4。对总阶 T，代入 (u,y,w)=(a^(T+1),a,1)，幂次 (T+1)p+j 在 p+j≤T 上单射。由含共轭的系数唯一性恢复全部混合项。四体收缩中的左右指标分别为 (pₐ,jₐ,iᵦ)、(pᵦ,jᵦ,iₐ)。生成元之间可以线性相关，构造仅依赖张成性。
+
+## 复验方法
+
+本次在 Windows x64、Lean 4.19.0 和 mathlib v4.19.0 上增量检查。v6 的 103 个主模块源码、对象、直接依赖哈希均与本机检查点一致。两个可选模块源码与 v6 一致，保留原报告。新增 35 个主模块并重新检查了总入口。新增分析依赖 `Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable` 使用对应版本的官方缓存。
+
+- `MainCheck.log` 有 226 项公理报告，前 181 项与 v6 相同。新入口仅依赖 propext、Classical.choice、Quot.sound。`logs/v7-new.log` 列出本次新增报告。
+- `verification/Inspect.lean` 独立导入最终模块，打印关键定义和类型，并核验 N=16、17 的定理调用。它没有对大矩阵求数值本征值。输出见 `logs/v7-inspect.log`。
+- 在同一工作区继续，请按 START_HERE 的脚本保留当前对象。若要单独检查 `Inspect.lean`，可在项目根目录执行 `lean -s 65536 verification/Inspect.lean`，此前需加载 `../env.ps1`。
+- ZIP 包不含对象或工具链。下列第一条命令只静态检查清单、源码敏感字样和已存报告。其余命令供独立环境准备依赖、从空对象目录逐模块检查。本轮未从头运行联网 Lake 安装及全量复编。
+
+```bash
+python -I -S verification/kernel.py --reports-only
+lake update
+lake exe cache get
+lake env python -I -S verification/kernel.py
+```
+
+也可在准备好依赖的环境中运行 `lake env bash check.sh --extras`。旧版顶层文件及历史记录在 `history/`，其中的待证明列表和旧常数只反映当时进度。
+
+## 证伪尝试
+
+测试日志见 [logs/v7-tests.log](logs/v7-tests.log)。可在项目根目录执行 `python -I -S verification/channel_probe.py`。测试故意改变输入或等式以检测实现偏差。
+
+- 整数核对总阶 0 至 30 共 10,416 个行内积，全部一致。去掉阶乘权重后 5,213 个结果不符。
+- 直接从四个坐标计算基本对称多项式，与整数系数展开比较 1,475 次。交换双粒子与单粒子位移后 1,470 次失败。
+- M=32、34、48 时，用实高斯形式求和，磁平移最大残差约 3.5×10⁻¹⁴。去掉相位时各组最大误差均大于 0.89。周期网格积分检查所有对角项和部分非对角项，最大误差约 2.1×10⁻¹⁴。省略测度中的 1/π 时首个对角项误差超过 2。
+- 重跑 `theta_probe` 后，奇磁通 M=33 忽略格点符号的误差约 1.76，而 M=32 会漏检。还复跑了高斯整数正规序、原有理证书、旋转与折叠等测试。这些有限计算仅作诊断。正式结论来自 Lean 证明。
+

@@ -1,0 +1,84 @@
+def Gap.Torus.Period.Kinetic.grad : ℂ → (ℂ → ℂ) → ℂ → ℂ :=
+fun u f z => (fderiv ℝ f z) u
+def Gap.Torus.Period.Kinetic.pot : ℂ → ℂ → ℂ :=
+fun u z => (z * (starRingEnd ℂ) u - u * (starRingEnd ℂ) z) / 2
+def Gap.Torus.Period.Kinetic.cov : ℂ → (ℂ → ℂ) → ℂ → ℂ :=
+fun u f z => grad u f z + pot u z * f z
+def Gap.Torus.Period.Kinetic.lap : (ℂ → ℂ) → ℂ → ℂ :=
+fun f z => -(cov 1 (cov 1 f) z + cov Complex.I (cov Complex.I f) z)
+def Gap.Torus.Period.phase : ℂ → ℂ → ℂ :=
+fun u v => Complex.exp ((u * (starRingEnd ℂ) v - v * (starRingEnd ℂ) u) / 2)
+def Gap.Torus.Period.FiniteSquare.shift : ℝ → Gap.Torus.Period.Lattice → ℂ :=
+fun d j => coord (j.1 • d, j.2 • d)
+def Gap.Torus.Period.FiniteSquare.rule : ℝ → (ℂ → ℂ) → Prop :=
+fun d f =>
+  ∀ (j : Gap.Torus.Period.Lattice) (z : ℂ), f (z + FiniteSquare.shift d j) = phase z (FiniteSquare.shift d j) * f z
+def Gap.Torus.Period.FiniteSquare.state : ℝ → (ℂ → ℂ) → Prop :=
+fun d f => ContDiff ℝ 2 f ∧ rule d f ∧ ∀ (z : ℂ), lap f z = 2 * f z
+def Gap.Torus.Period.FiniteSquare.side : ℕ → ℝ :=
+fun N => √(Real.pi * (2 * ↑N))
+def Gap.Fock.Wave.Symmetric.{u_2} : {Z : Type u_2} → (List Z → ℂ) → Prop :=
+fun {Z} F => ∀ ⦃l k : List Z⦄, l.Perm k → F l = F k
+def Gap.Torus.Period.FiniteSquare.many : ℝ → ℕ → (List ℂ → ℂ) → Prop :=
+fun d m F =>
+  (∀ (l : List ℂ), l.length ≠ m → F l = 0) ∧ Gap.Fock.Wave.Symmetric F ∧ ∀ (l : List ℂ), state d fun z => F (z :: l)
+def Gap.Torus.Period.FiniteSquare.avg : ℝ → (ℂ → ℝ) → ℝ :=
+fun d f => Real.pi⁻¹ * ∫ (x : ℝ) (y : ℝ) in 0 ..d, f (↑x + ↑y * Complex.I)
+def Gap.Torus.Period.FiniteSquare.massD : ℝ → ℕ → (List ℂ → ℂ) → ℝ :=
+fun d x x_1 =>
+  Nat.brecOn (motive := fun x => (List ℂ → ℂ) → ℝ) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → (List ℂ → ℂ) → Nat.below (motive := fun x => (List ℂ → ℂ) → ℝ) x → ℝ) x, x_2 with
+        | 0, F => fun x => ‖F []‖ ^ 2
+        | n.succ, F => fun x => avg d fun z => x.1 fun l => F (z :: l))
+        f)
+    x_1
+def Gap.Torus.Period.FiniteSquare.normD : ℝ → ℕ → (List ℂ → ℂ) → ℝ :=
+fun d m F => FiniteSquare.massD d m F
+def Gap.Torus.Period.FiniteSquare.contactD : ℝ → ℕ → (List ℂ → ℂ) → ℝ :=
+fun d n F => (↑n + 2) * (↑n + 1) / 2 * avg d fun z => FiniteSquare.massD d n fun l => F (z :: z :: l)
+def Gap.Torus.Period.FiniteSquare.physicalNormD : ℝ → ℝ → ℕ → (List ℂ → ℂ) → ℝ :=
+fun d b m F => unitArea b ^ m * normD d m F
+def Gap.Torus.Period.FiniteSquare.physicalContactD : ℝ → ℝ → ℝ → ℕ → (List ℂ → ℂ) → ℝ :=
+fun d g b n F => g * unitArea b ^ (n + 1) * contactD d n F
+def Gap.Torus.Period.Theta.polarForm : ((List ℂ → ℂ) → ℝ) → (List ℂ → ℂ) → (List ℂ → ℂ) → ℂ :=
+fun q F G =>
+  (↑(q (F + G)) - ↑(q (F - G)) - Complex.I * ↑(q (F + Complex.I • G)) + Complex.I * ↑(q (F - Complex.I • G))) / 4
+def Gap.Torus.Period.FiniteSquare.eigen : ℝ → ℕ → ℝ → ℝ → ℂ → Prop :=
+fun d n g b e =>
+  ∃ F,
+    many d (n + 2) F ∧
+      F ≠ 0 ∧
+        ∀ (G : List ℂ → ℂ),
+          many d (n + 2) G →
+            Theta.polarForm (physicalContactD d g b n) G F = e * Theta.polarForm (physicalNormD d b (n + 2)) G F
+def Gap.Torus.Period.FiniteSquare.energies : ℕ → ℝ → ℝ → Set ℂ :=
+fun N g b => {e | eigen (side N) (N - 2) g b e}
+def Gap.Torus.Period.FiniteSquare.positiveRe : ℕ → ℝ → ℝ → Set ℝ :=
+fun N g b => {x | 0 < x ∧ ∃ e ∈ energies N g b, e.re = x}
+Gap.Torus.Period.Kinetic.green_identity {P : Gap.Torus.Period} (z : ℂ) {f g : ℂ → ℂ} {B : P.Boundary}
+  (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g) (tf : Twisted B f) (tg : Twisted B g) :
+  box P z (pairing f (lap g)) = box P z (pairing (lowerOp f) (lowerOp g)) + 2 * box P z (pairing f g)
+Gap.Torus.Period.FiniteSquare.least_level {N : ℕ} (hn : 2 ≤ N) :
+  2 ∈ singleLevels (side N) ∧ ∀ e ∈ singleLevels (side N), e.im = 0 ∧ 2 ≤ e.re
+Gap.Torus.Period.FiniteSquare.physical_size (N : ℕ) (b : ℝ) : (√2 * b * side N) ^ 2 = 4 * Real.pi * ↑N * b ^ 2
+Gap.Torus.Period.FiniteSquare.cover_iff (N : ℕ) (hn : 2 ≤ N) {g b : ℝ} (hg : 0 < g) (hb : 0 < b) (e : ℂ) :
+  e ∈ energies N g b ↔ ↑(Real.pi / 4 / (g / b ^ 2)) * e ∈ finiteSpec N hn
+Gap.Torus.Period.FiniteSquare.large_iff (N : ℕ) (hn : 16 ≤ N) {g b : ℝ} (hg : 0 < g) (hb : 0 < b) (e : ℂ) :
+  e ∈ energies N g b ↔ e ∈ Theta.magneticSpec N hn g b
+Gap.Torus.Period.FiniteSquare.uniform_gap :
+  ∃ c,
+    0 < c ∧
+      ∀ (N : ℕ), 2 ≤ N → ∀ (g b : ℝ), 0 < g → 0 < b → ∀ e ∈ energies N g b, e.im = 0 ∧ (e = 0 ∨ c * (g / b ^ 2) ≤ e.re)
+Gap.Torus.Period.FiniteSquare.square_torus_gap :
+  ∃ c,
+    0 < c ∧
+      ∀ (N : ℕ),
+        2 ≤ N →
+          ∀ (g b : ℝ),
+            0 < g →
+              0 < b →
+                0 ∈ energies N g b ∧
+                  (energies N g b).Finite ∧
+                    (∀ e ∈ energies N g b, e.im = 0 ∧ 0 ≤ e.re) ∧
+                      ∃ Δ, IsLeast (positiveRe N g b) Δ ∧ c * (g / b ^ 2) ≤ Δ
