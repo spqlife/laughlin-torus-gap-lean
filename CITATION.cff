@@ -4,6 +4,7 @@ type: software
 title: "Square-Torus Laughlin Model Spectral Gap: Lean 4 Formalization (v8.3)"
 version: "8.3.0"
 date-released: "2026-12-13"
+doi: "10.5281/zenodo.25147273"
 authors:
   - alias: "spqlife"
 repository-code: "https://github.com/spqlife/laughlin-torus-gap-lean"

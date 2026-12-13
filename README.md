@@ -1,5 +1,10 @@
 # Square-Torus Laughlin Model Spectral Gap — Lean 4 Formalization (v8.3)
 
+[![DOI](https://zenodo.org/badge/github/1494759749.svg)](https://doi.org/10.5281/zenodo.25147273)
+
+- **Concept DOI (all versions)**: https://doi.org/10.5281/zenodo.25147273
+- **Version 8.3.0 DOI**: https://doi.org/10.5281/zenodo.25147274
+
 A machine-checked Lean 4 (`v4.19.0` + `mathlib v4.19.0`) formalization of a uniform spectral gap for the bosonic half-filling Laughlin contact interaction on a square magnetic torus across all particle numbers $N \ge 2$.
 
 > **中文入口**：请先阅读 [`LaughlinLean/START_HERE.md`](LaughlinLean/START_HERE.md)、[`LaughlinLean/paper/Laughlin-v8.3.md`](LaughlinLean/paper/Laughlin-v8.3.md) 以及内核展开签名 [`LaughlinLean/logs/v83-inspect.log`](LaughlinLean/logs/v83-inspect.log)。
