@@ -92,3 +92,14 @@ All original archive files under [`LaughlinLean/`](LaughlinLean/) are preserved 
 
 - Lean formalization code and verification scripts: **Apache License 2.0** (see [`LICENSE`](LICENSE)).
 - Proof notes and paper documents under `LaughlinLean/paper/`: **CC-BY-4.0**.
+
+---
+
+## Companion Analytic Work (Separate Track, Non-Lean)
+
+A separate repository hosts our analytic research manuscript and zero-dependency exact rational verification certificates for **ordered double collisions** ($\mathcal{D}^* \mathcal{D} \ge 1/50$, sharpened to $0.02137614759$) and a strengthened single-contact lower bound ($g = 0.483$, $\gamma = 0.039$) on arbitrary flat magnetic tori with arbitrary twist phases and excess magnetic flux $M = 2n + p$:
+
+- **Repository**: https://github.com/spqlife/laughlin-double-collision-gap
+- **Concept DOI**: https://doi.org/10.5281/zenodo.25191636 (`v10.25.0`: https://doi.org/10.5281/zenodo.25191637)
+
+*(Kept strictly separate from this repository so that the Lean 4 kernel-verified scope of `v8.3` remains self-contained and unambiguous.)*
